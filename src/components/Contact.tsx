@@ -1,57 +1,98 @@
 import { motion } from "framer-motion";
 import { personalInfo } from "@/data/portfolio";
-import { Mail, MapPin } from "lucide-react";
+import { Mail, MapPin, Phone, Send } from "lucide-react";
 
 const Contact = () => {
   return (
-    <section className="py-24 px-6" id="contact">
-      <div className="max-w-2xl mx-auto text-center">
-        <motion.h2
+    <section className="py-24 px-6 relative" id="contact">
+      <div className="absolute inset-0 grid-bg opacity-30" />
+      
+      <div className="max-w-3xl mx-auto relative z-10">
+        <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-3xl md:text-4xl font-bold mb-2"
+          className="text-center mb-16"
         >
-          <span className="text-primary">&gt;</span> Contact
-        </motion.h2>
-        <motion.p
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.2 }}
-          className="text-muted-foreground mb-10"
-        >
-          Envie de collaborer ? N'hésitez pas à me contacter
-        </motion.p>
+          <span className="text-primary text-sm font-semibold tracking-[0.3em] uppercase">Contact</span>
+          <h2 className="text-4xl md:text-5xl font-black mt-2 text-gradient">
+            Connectons-nous
+          </h2>
+          <p className="text-muted-foreground mt-4 max-w-md mx-auto">
+            Intéressé par une collaboration ? N'hésitez pas à me contacter !
+          </p>
+        </motion.div>
+
+        <div className="grid md:grid-cols-3 gap-4">
+          <motion.a
+            href={`mailto:${personalInfo.email}`}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.1 }}
+            className="futuristic-card p-6 text-center hover:border-primary/50 hover:glow transition-all duration-500 group"
+          >
+            <div className="w-12 h-12 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+              <Mail className="w-5 h-5 text-primary" />
+            </div>
+            <h3 className="font-bold mb-1">Email</h3>
+            <p className="text-muted-foreground text-sm break-all">{personalInfo.email}</p>
+          </motion.a>
+
+          <motion.a
+            href={`tel:${personalInfo.phone}`}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.2 }}
+            className="futuristic-card p-6 text-center hover:border-primary/50 hover:glow transition-all duration-500 group"
+          >
+            <div className="w-12 h-12 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+              <Phone className="w-5 h-5 text-accent" />
+            </div>
+            <h3 className="font-bold mb-1">Téléphone</h3>
+            <p className="text-muted-foreground text-sm">{personalInfo.phone}</p>
+          </motion.a>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.3 }}
+            className="futuristic-card p-6 text-center group"
+          >
+            <div className="w-12 h-12 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center mx-auto mb-4">
+              <MapPin className="w-5 h-5 text-primary" />
+            </div>
+            <h3 className="font-bold mb-1">Localisation</h3>
+            <p className="text-muted-foreground text-sm">{personalInfo.location}</p>
+          </motion.div>
+        </div>
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ delay: 0.3 }}
-          className="space-y-4"
+          transition={{ delay: 0.4 }}
+          className="mt-8 text-center"
         >
           <a
             href={`mailto:${personalInfo.email}`}
-            className="flex items-center justify-center gap-3 p-4 rounded-xl border border-border bg-card hover:border-primary hover:glow transition-all duration-300 group"
+            className="inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-gradient-to-r from-primary to-accent text-primary-foreground font-bold hover:opacity-90 transition-opacity glow"
           >
-            <Mail className="w-5 h-5 text-primary" />
-            <span className="group-hover:text-primary transition-colors">{personalInfo.email}</span>
+            <Send className="w-5 h-5" />
+            Envoyer un message
           </a>
-          <div className="flex items-center justify-center gap-3 p-4 rounded-xl border border-border bg-card">
-            <MapPin className="w-5 h-5 text-primary" />
-            <span className="text-muted-foreground">{personalInfo.location}</span>
-          </div>
         </motion.div>
 
         <motion.p
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          transition={{ delay: 0.5 }}
-          className="mt-16 text-xs text-muted-foreground font-mono"
+          transition={{ delay: 0.6 }}
+          className="mt-20 text-center text-xs text-muted-foreground"
         >
-          © {new Date().getFullYear()} {personalInfo.name}. Tous droits réservés.
+          © {new Date().getFullYear()} {personalInfo.name}. Créé avec passion.
         </motion.p>
       </div>
     </section>
