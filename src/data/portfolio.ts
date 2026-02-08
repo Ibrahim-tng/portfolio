@@ -1,55 +1,63 @@
 // ============================================
-// 🔧 MODIFIEZ VOS INFORMATIONS ICI
+// 🔧 INFORMATIONS DU PORTFOLIO - IBRAHIM TARNAGDA BAMBARA
 // ============================================
 
 export const personalInfo = {
-  name: "Votre Nom",
-  title: "Développeur Full Stack",
-  subtitle: "Passionné par la technologie et l'innovation",
-  bio: "Je suis un développeur passionné avec plus de 5 ans d'expérience dans la création d'applications web et mobiles. J'aime résoudre des problèmes complexes et créer des expériences utilisateur exceptionnelles.",
-  email: "votre.email@example.com",
-  github: "https://github.com/votre-profil",
-  linkedin: "https://linkedin.com/in/votre-profil",
-  location: "Paris, France",
+  name: "Ibrahim Tarnagda BAMBARA",
+  title: "Étudiant en Licence 2 Réseaux & Télécommunications",
+  subtitle: "Passionné par les infrastructures réseau et l'IA",
+  bio: "Passionné par les infrastructures réseau et les télécommunications, je recherche un stage pour renforcer mes compétences techniques et contribuer activement aux projets de votre entreprise. Curieux des nouvelles technologies et de l'IA générative.",
+  email: "ibrahimbambara688@gmail.com",
+  phone: "+226 70 33 85 44",
+  github: "https://github.com",
+  linkedin: "https://linkedin.com",
+  location: "Wemtenga, Ouagadougou, Burkina Faso",
 };
 
 export const skills = [
-  { name: "React / Next.js", level: 90 },
-  { name: "TypeScript", level: 85 },
-  { name: "Node.js", level: 80 },
-  { name: "Python", level: 75 },
-  { name: "PostgreSQL", level: 80 },
-  { name: "Docker / DevOps", level: 70 },
-  { name: "AWS / Cloud", level: 65 },
-  { name: "Git / CI-CD", level: 85 },
+  { name: "HTML / CSS", level: 70 },
+  { name: "Java (bases)", level: 60 },
+  { name: "Réseaux & Télécoms", level: 75 },
+  { name: "Prompt Engineering & IA", level: 80 },
+  { name: "Cisco Packet Tracer", level: 75 },
+  { name: "VMware", level: 65 },
+  { name: "GitHub / VS Code", level: 70 },
+  { name: "Publicité Facebook Ads", level: 65 },
 ];
 
 export const projects = [
   {
-    title: "Application E-Commerce",
-    description: "Plateforme de vente en ligne complète avec panier, paiement Stripe et tableau de bord admin.",
-    tags: ["React", "Node.js", "PostgreSQL", "Stripe"],
+    title: "Logiciel de Gestion de Pharmacie",
+    description: "Application desktop développée en Java Swing pour la gestion complète d'une pharmacie : stocks, ventes, clients.",
+    tags: ["Java", "Swing", "Desktop", "Gestion"],
     link: "#",
     github: "#",
   },
   {
-    title: "Dashboard Analytics",
-    description: "Tableau de bord interactif pour visualiser des données en temps réel avec graphiques dynamiques.",
-    tags: ["TypeScript", "D3.js", "WebSocket", "Express"],
+    title: "Site Web Agence Immobilière",
+    description: "Site web vitrine pour une agence immobilière fictive avec catalogue de biens et formulaire de contact.",
+    tags: ["HTML", "CSS", "Web Design"],
     link: "#",
     github: "#",
   },
   {
-    title: "API REST Microservices",
-    description: "Architecture microservices avec authentification JWT, rate limiting et documentation Swagger.",
-    tags: ["Node.js", "Docker", "Redis", "MongoDB"],
+    title: "Portfolio Personnel & Mini E-commerce",
+    description: "Création de sites web personnels incluant un portfolio et une boutique en ligne simple.",
+    tags: ["HTML", "CSS", "Lovable", "E-commerce"],
     link: "#",
     github: "#",
   },
   {
-    title: "App Mobile Cross-Platform",
-    description: "Application mobile de gestion de tâches avec synchronisation cloud et notifications push.",
-    tags: ["React Native", "Firebase", "Redux", "TypeScript"],
+    title: "Réseau Local Universitaire",
+    description: "Mise en place et configuration d'un réseau local dans le cadre de travaux pratiques universitaires.",
+    tags: ["Réseau", "LAN", "Infrastructure", "TP"],
+    link: "#",
+    github: "#",
+  },
+  {
+    title: "Simulations Cisco Packet Tracer",
+    description: "Conception et simulation de réseaux informatiques avec routage, VLAN et configurations avancées.",
+    tags: ["Cisco", "Packet Tracer", "Réseau", "Simulation"],
     link: "#",
     github: "#",
   },
@@ -57,21 +65,21 @@ export const projects = [
 
 export const experiences = [
   {
-    role: "Développeur Full Stack Senior",
-    company: "Entreprise Tech",
-    period: "2022 - Présent",
-    description: "Développement d'applications web à grande échelle avec React et Node.js.",
+    role: "Licence 2 - Réseaux & Télécommunications",
+    company: "Université de l'Unité Africaine (UUA)",
+    period: "2024 - 2025 (En cours)",
+    description: "Formation approfondie en réseaux, télécommunications et systèmes informatiques.",
   },
   {
-    role: "Développeur Front-End",
-    company: "Startup Innovation",
-    period: "2020 - 2022",
-    description: "Création d'interfaces utilisateur modernes et responsives.",
+    role: "Licence 1 - Réseaux & Télécommunications",
+    company: "Université de l'Unité Africaine (UUA)",
+    period: "2023 - 2024",
+    description: "Fondamentaux des réseaux, programmation et systèmes d'exploitation.",
   },
   {
-    role: "Développeur Junior",
-    company: "Agence Digitale",
-    period: "2018 - 2020",
-    description: "Développement de sites web et d'applications pour divers clients.",
+    role: "Baccalauréat Série D",
+    company: "Lycée Privé Saint Antoine de Padoue de Cinkansé",
+    period: "2022 - 2023",
+    description: "Obtention du baccalauréat scientifique série D.",
   },
 ];
