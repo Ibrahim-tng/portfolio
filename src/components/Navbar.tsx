@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { personalInfo } from "@/data/portfolio";
-import { Menu, X, Zap } from "lucide-react";
+import { Menu, X, Terminal } from "lucide-react";
 
 const navItems = [
   { label: "Compétences", href: "#skills" },
@@ -21,17 +21,17 @@ const Navbar = () => {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 ${
-        scrolled ? "bg-background/80 backdrop-blur-xl border-b border-border" : ""
+      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
+        scrolled ? "bg-background/90 backdrop-blur-xl border-b border-border shadow-sm" : ""
       }`}
     >
       <div className="max-w-6xl mx-auto flex items-center justify-between px-6 py-4">
         <a href="#" className="flex items-center gap-2 font-bold text-lg group">
-          <div className="p-1.5 rounded-lg bg-primary/10 border border-primary/20 group-hover:glow transition-all">
-            <Zap className="w-4 h-4 text-primary" />
+          <div className="p-1.5 rounded-lg bg-primary/10 group-hover:bg-primary/20 transition-all">
+            <Terminal className="w-4 h-4 text-primary" />
           </div>
-          <span className="text-gradient-static font-black tracking-tight">
-            {personalInfo.name.split(" ")[0]}
+          <span className="font-mono text-sm font-semibold text-primary">
+            {personalInfo.signature}
           </span>
         </a>
 
@@ -41,7 +41,7 @@ const Navbar = () => {
             <a
               key={item.href}
               href={item.href}
-              className="px-4 py-2 text-sm text-muted-foreground hover:text-primary hover:bg-primary/5 rounded-lg transition-all duration-300"
+              className="px-4 py-2 text-sm text-muted-foreground hover:text-primary rounded-lg transition-colors"
             >
               {item.label}
             </a>
@@ -65,7 +65,7 @@ const Navbar = () => {
               key={item.href}
               href={item.href}
               onClick={() => setOpen(false)}
-              className="block px-4 py-3 text-sm text-muted-foreground hover:text-primary hover:bg-primary/5 rounded-lg transition-all"
+              className="block px-4 py-3 text-sm text-muted-foreground hover:text-primary rounded-lg transition-all"
             >
               {item.label}
             </a>
