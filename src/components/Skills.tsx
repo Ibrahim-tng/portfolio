@@ -1,47 +1,55 @@
 import { motion } from "framer-motion";
-import { skills } from "@/data/portfolio";
+import { skillCategories } from "@/data/portfolio";
+import { Code, Brain, Shield, Wrench } from "lucide-react";
+
+const iconMap: Record<string, React.ReactNode> = {
+  Code: <Code className="w-5 h-5" />,
+  Brain: <Brain className="w-5 h-5" />,
+  Shield: <Shield className="w-5 h-5" />,
+  Wrench: <Wrench className="w-5 h-5" />,
+};
 
 const Skills = () => {
   return (
     <section className="py-24 px-6 relative" id="skills">
-      <div className="absolute inset-0 grid-bg opacity-30" />
+      <div className="absolute inset-0 grid-dots opacity-50" />
       
-      <div className="max-w-4xl mx-auto relative z-10">
+      <div className="max-w-5xl mx-auto relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <span className="text-primary text-sm font-semibold tracking-[0.3em] uppercase">Expertise</span>
-          <h2 className="text-4xl md:text-5xl font-black mt-2 text-gradient">
+          <span className="text-primary text-sm font-semibold tracking-[0.2em] uppercase">Expertise</span>
+          <h2 className="text-3xl md:text-4xl font-bold mt-2">
             Compétences
           </h2>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 gap-6">
-          {skills.map((skill, i) => (
+        <div className="grid sm:grid-cols-2 gap-6">
+          {skillCategories.map((cat, i) => (
             <motion.div
-              key={skill.name}
-              initial={{ opacity: 0, x: i % 2 === 0 ? -30 : 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              key={cat.category}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.1 }}
-              className="futuristic-card p-5"
+              className="card-modern p-6"
             >
-              <div className="flex justify-between mb-3">
-                <span className="font-semibold text-foreground">{skill.name}</span>
-                <span className="text-primary font-bold">{skill.level}%</span>
+              <div className="flex items-center gap-3 mb-5">
+                <div className="p-2.5 rounded-lg bg-primary/10 text-primary">
+                  {iconMap[cat.icon]}
+                </div>
+                <h3 className="font-semibold text-lg">{cat.category}</h3>
               </div>
-              <div className="h-2 rounded-full bg-secondary/50 overflow-hidden">
-                <motion.div
-                  initial={{ width: 0 }}
-                  whileInView={{ width: `${skill.level}%` }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 1.2, delay: i * 0.1 + 0.3, ease: "easeOut" }}
-                  className="h-full rounded-full bg-gradient-to-r from-primary via-accent to-primary"
-                  style={{ backgroundSize: '200% 100%' }}
-                />
+              
+              <div className="flex flex-wrap gap-2">
+                {cat.skills.map((skill) => (
+                  <span key={skill} className="badge-tech">
+                    {skill}
+                  </span>
+                ))}
               </div>
             </motion.div>
           ))}

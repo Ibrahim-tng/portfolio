@@ -1,12 +1,10 @@
 import { motion } from "framer-motion";
-import { personalInfo } from "@/data/portfolio";
-import { Mail, MapPin, Phone, Send } from "lucide-react";
+import { personalInfo, languages } from "@/data/portfolio";
+import { Mail, MapPin, Phone, Send, Github, Linkedin } from "lucide-react";
 
 const Contact = () => {
   return (
     <section className="py-24 px-6 relative" id="contact">
-      <div className="absolute inset-0 grid-bg opacity-30" />
-      
       <div className="max-w-3xl mx-auto relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -14,8 +12,8 @@ const Contact = () => {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <span className="text-primary text-sm font-semibold tracking-[0.3em] uppercase">Contact</span>
-          <h2 className="text-4xl md:text-5xl font-black mt-2 text-gradient">
+          <span className="text-primary text-sm font-semibold tracking-[0.2em] uppercase">Contact</span>
+          <h2 className="text-3xl md:text-4xl font-bold mt-2">
             Connectons-nous
           </h2>
           <p className="text-muted-foreground mt-4 max-w-md mx-auto">
@@ -23,6 +21,34 @@ const Contact = () => {
           </p>
         </motion.div>
 
+        {/* Languages */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="card-modern p-6 mb-8"
+        >
+          <h3 className="font-semibold mb-4">Langues</h3>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            {languages.map((lang) => (
+              <div key={lang.name} className="text-center">
+                <div className="text-sm font-medium mb-1">{lang.name}</div>
+                <div className="h-1.5 rounded-full bg-secondary overflow-hidden">
+                  <motion.div
+                    initial={{ width: 0 }}
+                    whileInView={{ width: `${lang.level}%` }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 1 }}
+                    className="h-full rounded-full bg-gradient-to-r from-primary to-accent"
+                  />
+                </div>
+                <div className="text-xs text-muted-foreground mt-1">{lang.label}</div>
+              </div>
+            ))}
+          </div>
+        </motion.div>
+
+        {/* Contact cards */}
         <div className="grid md:grid-cols-3 gap-4">
           <motion.a
             href={`mailto:${personalInfo.email}`}
@@ -30,13 +56,13 @@ const Contact = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="futuristic-card p-6 text-center hover:border-primary/50 hover:glow transition-all duration-500 group"
+            className="card-modern p-6 text-center group"
           >
-            <div className="w-12 h-12 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+            <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform">
               <Mail className="w-5 h-5 text-primary" />
             </div>
-            <h3 className="font-bold mb-1">Email</h3>
-            <p className="text-muted-foreground text-sm break-all">{personalInfo.email}</p>
+            <h3 className="font-semibold text-sm mb-1">Email</h3>
+            <p className="text-muted-foreground text-xs break-all">{personalInfo.email}</p>
           </motion.a>
 
           <motion.a
@@ -45,13 +71,13 @@ const Contact = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2 }}
-            className="futuristic-card p-6 text-center hover:border-primary/50 hover:glow transition-all duration-500 group"
+            className="card-modern p-6 text-center group"
           >
-            <div className="w-12 h-12 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+            <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform">
               <Phone className="w-5 h-5 text-accent" />
             </div>
-            <h3 className="font-bold mb-1">Téléphone</h3>
-            <p className="text-muted-foreground text-sm">{personalInfo.phone}</p>
+            <h3 className="font-semibold text-sm mb-1">Téléphone</h3>
+            <p className="text-muted-foreground text-xs">{personalInfo.phone}</p>
           </motion.a>
 
           <motion.div
@@ -59,16 +85,17 @@ const Contact = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.3 }}
-            className="futuristic-card p-6 text-center group"
+            className="card-modern p-6 text-center"
           >
-            <div className="w-12 h-12 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center mx-auto mb-4">
+            <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mx-auto mb-3">
               <MapPin className="w-5 h-5 text-primary" />
             </div>
-            <h3 className="font-bold mb-1">Localisation</h3>
-            <p className="text-muted-foreground text-sm">{personalInfo.location}</p>
+            <h3 className="font-semibold text-sm mb-1">Localisation</h3>
+            <p className="text-muted-foreground text-xs">{personalInfo.location}</p>
           </motion.div>
         </div>
 
+        {/* CTA */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -78,22 +105,26 @@ const Contact = () => {
         >
           <a
             href={`mailto:${personalInfo.email}`}
-            className="inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-gradient-to-r from-primary to-accent text-primary-foreground font-bold hover:opacity-90 transition-opacity glow"
+            className="inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-primary text-primary-foreground font-semibold hover:opacity-90 transition-opacity glow-green"
           >
             <Send className="w-5 h-5" />
             Envoyer un message
           </a>
         </motion.div>
 
-        <motion.p
+        {/* Footer */}
+        <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ delay: 0.6 }}
-          className="mt-20 text-center text-xs text-muted-foreground"
+          className="mt-20 text-center space-y-2"
         >
-          © {new Date().getFullYear()} {personalInfo.name}. Créé avec passion.
-        </motion.p>
+          <p className="text-sm font-mono text-primary font-medium">{personalInfo.signature}</p>
+          <p className="text-xs text-muted-foreground">
+            © {new Date().getFullYear()} {personalInfo.name}. Créé avec passion.
+          </p>
+        </motion.div>
       </div>
     </section>
   );
