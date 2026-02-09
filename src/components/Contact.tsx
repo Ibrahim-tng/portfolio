@@ -122,7 +122,7 @@ const Contact = () => {
         >
           <p className="text-sm font-mono text-primary font-medium">{personalInfo.signature}</p>
           <p className="text-xs text-muted-foreground">
-            © {new Date().getFullYear()} {personalInfo.name}. Créé avec passion.
+            © {new Date().getFullYear()} {personalInfo.name}. Imaginer. Coder. Impacter.
           </p>
         </motion.div>
       </div>

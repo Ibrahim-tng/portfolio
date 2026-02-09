@@ -39,10 +39,7 @@ const Projects = () => {
                     className="p-2 rounded-lg hover:bg-primary/10 hover:text-primary transition-all">
                     <ExternalLink className="w-4 h-4" />
                   </a>
-                  <a href={project.github}
-                    className="p-2 rounded-lg hover:bg-primary/10 hover:text-primary transition-all">
-                    <Github className="w-4 h-4" />
-                  </a>
+                  
                 </div>
               </div>
               
